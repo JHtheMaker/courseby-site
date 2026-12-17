@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--mute);f
 
  /* 상단 탭: 한 줄 스크롤 + 끝부분 흐림으로 더 있음을 표시, 선택지가 하나뿐인 일정 버튼은 숨김 */
  .bar .wrap{padding:6px 0 6px 14px;gap:8px}
- .tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}
+ .tabs{padding-right:4px}
  .tab{padding:8px 14px;font-size:14.5px}
  .bar .seg:has(button:only-child){display:none}
  .bar .seg{margin-right:14px}
@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--mute);f
  .card.ovc .ovact .btn{flex:1;padding:7px 6px;font-size:13px;text-align:center}
 
  /* 넓은 표: 첫 칸 고정 + 좁게, 나머지는 옆으로 밀기 */
- .swipe{display:block;font-size:12.5px;color:var(--mute);text-align:right;margin:-4px 2px 6px}
+ .swipe{display:block;font-size:13px;font-weight:600;color:var(--accent);text-align:right;margin:-4px 2px 6px}
  .tablewrap{border-radius:8px}
  .tablewrap table{min-width:0;font-size:14px}
  .tablewrap th,.tablewrap td{padding:9px 10px}
@@ -258,7 +258,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--mute);f
  .it .ph{aspect-ratio:2/1}
  .it .bd{padding:12px}
  .it h4{font-size:15.5px}
- .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px 2px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0;padding:0 0 2px}
+ .hs:has(>.filters){margin-bottom:12px}
  .filters::-webkit-scrollbar{display:none}
  .filters .fbtn{flex:none}
 
@@ -277,6 +278,22 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--mute);f
  footer{font-size:13px;padding:20px 0 110px}
  .legal{font-size:15px}
 }
+
+/* 가로 스크롤 표시 (‹ › 버튼 + 끝 흐림) */
+.hs{position:relative;min-width:0}
+.bar .hs.tb{flex:1;min-width:0}
+.hs::before,.hs::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4}
+.hs::before{left:0;background:linear-gradient(90deg,#fff 15%,rgba(255,255,255,0))}
+.hs::after{right:0;background:linear-gradient(270deg,#fff 15%,rgba(255,255,255,0))}
+.hs.l::before,.hs.r::after{opacity:1}
+.hs.tw::before{left:97px}
+.hs.tw::before,.hs.tw::after{border-radius:8px}
+.hs-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:26px;padding:0;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18);display:none}
+.hs-btn.l{left:2px}.hs-btn.r{right:2px}
+.hs.l>.hs-btn.l,.hs.r>.hs-btn.r{display:block}
+.hs.tw>.hs-btn{top:60px;transform:none;width:34px;height:34px;line-height:30px;background:var(--accent);border-color:var(--accent);color:#fff}
+.hs.tw>.hs-btn.l{left:100px}
+.hs.tb>.hs-btn{width:28px;height:28px;line-height:24px}
 </style></head><body>
 <header class="top"><div class="wrap"><h1>인기 해외여행지 3박4일 제안서</h1><p>2인 · 3박4일 · 인기 도시 Top 10과 요즘 뜨는 곳 5곳 · 2026년 12월 기준</p></div></header>
 <div class="bar"><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div><div class="seg" id="planseg"></div></div></div>
@@ -681,5 +698,22 @@ function fmt(root){
 if(typeof MutationObserver==="undefined"||!document.createTreeWalker)return;
 const ob=new MutationObserver(ms=>{ob.disconnect();ms.forEach(m=>m.addedNodes.forEach(fmt));ob.observe(document.body,{childList:true,subtree:true})});
 fmt(document.body);ob.observe(document.body,{childList:true,subtree:true});
+})();
+
+/* 가로 스크롤 영역 표시: 끝이 흐려지고 ‹ › 버튼이 나타남 */
+(function(){
+const SEL='.tabs,.filters,.tablewrap';
+function upd(el){const w=el.parentNode;if(!w||!w.classList||!w.classList.contains('hs'))return;
+ const max=el.scrollWidth-el.clientWidth;w.classList.toggle('l',max>4&&el.scrollLeft>4);w.classList.toggle('r',max>4&&el.scrollLeft<max-4)}
+function init(){document.querySelectorAll(SEL).forEach(el=>{let w=el.parentNode;
+ if(!w.classList.contains('hs')){w=document.createElement('div');w.className='hs'+(el.classList.contains('tablewrap')?' tw':'')+(el.classList.contains('tabs')?' tb':'');el.parentNode.insertBefore(w,el);w.appendChild(el);
+  ['l','r'].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='hs-btn '+d;b.setAttribute('aria-label',d==='l'?'왼쪽으로 넘기기':'오른쪽으로 넘기기');b.textContent=d==='l'?'‹':'›';
+   b.addEventListener('click',e=>{e.stopPropagation();el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*.7),behavior:'smooth'})});w.appendChild(b)})}
+ upd(el)})}
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;init()})};
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&t.matches(SEL))upd(t)},true);
+window.addEventListener('resize',sched);
+init();
 })();
 </script></body></html>
