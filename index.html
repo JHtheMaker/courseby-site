@@ -167,6 +167,133 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--mute);f
 .ad:empty{border:0;background:none}
 .legal{max-width:760px;line-height:1.7}.legal h3{margin:18px 0 6px;font-size:16px}.legal ul{padding-left:18px}
 .flinks a{color:inherit}
+
+/* ===== 모바일 가독성 (2026-12-17) ===== */
+.ovtag{margin:8px 0;font-size:14px}
+.ovprice{font-size:22px;font-weight:700}
+.ovact{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.swipe{display:none}
+.tabs{position:relative}
+@media (max-width:640px){
+ body{font-size:15.5px;line-height:1.65}
+ .wrap{padding:0 14px}
+ header.top{padding:16px 0 10px}
+ header.top h1{font-size:20px;letter-spacing:-.3px}
+ header.top p{font-size:13px;margin-top:4px}
+ h2{font-size:19px}h3{font-size:16px}
+ .sec{margin-top:28px}
+ .sec>h2{margin-bottom:12px}
+ main{padding:16px 0 90px}
+ html{scroll-padding-top:60px}
+
+ /* 상단 탭: 한 줄 스크롤 + 끝부분 흐림으로 더 있음을 표시, 선택지가 하나뿐인 일정 버튼은 숨김 */
+ .bar .wrap{padding:6px 0 6px 14px;gap:8px}
+ .tabs{padding-right:4px}
+ .tab{padding:8px 14px;font-size:14.5px}
+ .bar .seg:has(button:only-child){display:none}
+ .bar .seg{margin-right:14px}
+
+ /* 노트·작은 글씨를 조금 키움 */
+ .note,.nt,.wn,.legend,.meterlab,.mapnote,.rl{font-size:13px}
+ .it p{font-size:14.5px;line-height:1.65}
+ .lead{font-size:15px}
+ .chip{font-size:13px;padding:4px 10px}
+ .tg{font-size:12.5px;padding:2px 8px}
+ .badge{font-size:12px}
+
+ /* 누르기 쉬운 버튼 크기 */
+ .btn{padding:8px 12px;font-size:14px;min-height:38px}
+ .fbtn{padding:7px 13px;font-size:14px;min-height:36px}
+ .seg button{padding:8px 12px}
+
+ /* 여행 스타일·취향 상자: 이름을 위에, 버튼은 가로 꽉 채움 */
+ .pref{padding:12px;border-radius:10px}
+ .pref .prow{flex-direction:column;align-items:stretch;gap:6px;margin-bottom:12px}
+ .pref .pl{min-width:0;font-size:13.5px}
+ .pref .seg{display:flex;flex-wrap:nowrap}
+ .pref .seg button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
+ .pick{gap:8px 10px}
+ .pg{gap:6px}
+
+ /* 도시 카드: 사진을 왼쪽 작은 칸으로, 카드 높이를 절반 이하로 */
+ .grid3.n4{gap:10px}
+ .card.ovc{display:grid;grid-template-columns:104px minmax(0,1fr);overflow:hidden}
+ .card.ovc .hero.sm .ph{aspect-ratio:auto;height:100%;min-height:150px;border-radius:0}
+ .card.ovc .ph a{font-size:11px;padding:6px;text-align:center}
+ .card.ovc .pad{padding:12px}
+ .card.ovc .ovtag{margin:6px 0;font-size:13.5px;line-height:1.55}
+ .card.ovc .ovprice{font-size:19px}
+ .card.ovc .ovact .btn{flex:1;padding:7px 6px;font-size:13px;text-align:center}
+
+ /* 넓은 표: 첫 칸 고정 + 좁게, 나머지는 옆으로 밀기 */
+ .swipe{display:block;font-size:13px;font-weight:600;color:var(--accent);text-align:right;margin:-4px 2px 6px}
+ .tablewrap{border-radius:8px}
+ .tablewrap table{min-width:0;font-size:14px}
+ .tablewrap th,.tablewrap td{padding:9px 10px}
+ .tablewrap td{min-width:200px;line-height:1.65}
+ .tablewrap tr>:first-child{position:sticky;left:0;z-index:2;width:96px;min-width:96px;max-width:96px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;line-height:1.45;box-shadow:1px 0 0 var(--line),4px 0 6px -4px rgba(0,0,0,.18)}
+ .tablewrap tbody tr>td:first-child{background:#fff}
+ .tablewrap tbody th:first-child{background:var(--soft)}
+ .tablewrap thead th{white-space:normal;font-size:13px}
+ .tablewrap thead th:first-child{background:var(--soft);z-index:3}
+ .tablewrap th:first-child{min-width:96px}
+ section.page:not(#p-ov):not(#p-rank) .tablewrap td{min-width:118px}
+ section.page:not(#p-ov):not(#p-rank) .tablewrap td:last-child{min-width:230px}
+
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .layout>*{min-width:0}
+
+ /* 항공·입국 표 */
+ .flt>div{padding:10px 14px}
+
+ /* 일정 카드 */
+ .day>h4{padding:9px 12px;font-size:15px}
+ .slot{grid-template-columns:38px 1fr;padding:10px 10px;font-size:14.5px}
+ .slot b{font-size:12.5px}
+ .alt{padding:9px 10px;font-size:13.5px}
+ .alt .ag{font-size:12.5px}
+
+ /* 장소 카드: 사진 높이를 줄여 스크롤 길이 단축 */
+ .items{gap:12px}
+ .it .ph{aspect-ratio:2/1}
+ .it .bd{padding:12px}
+ .it h4{font-size:15.5px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0;padding:0 0 2px}
+ .hs:has(>.filters){margin-bottom:12px}
+ .filters::-webkit-scrollbar{display:none}
+ .filters .fbtn{flex:none}
+
+ /* 비용 패널 */
+ .panel h3{font-size:15.5px}
+ .cost td,.cost th{font-size:14px}
+ .fld{font-size:14px}
+ .fld input,.fld select{padding:7px 8px;font-size:16px}
+ .nrow select,.fld.stack select{font-size:15px;padding:6px 8px}
+ .nrow{font-size:14px}
+
+ /* 하단 고정 합계 바 */
+ .sticky-total{padding:8px 14px calc(8px + env(safe-area-inset-bottom));font-size:14px;box-shadow:0 -2px 10px rgba(0,0,0,.06);border-top-color:var(--line)}
+ .sticky-total b{font-size:15.5px}
+
+ footer{font-size:13px;padding:20px 0 110px}
+ .legal{font-size:15px}
+}
+
+/* 가로 스크롤 표시 (‹ › 버튼 + 끝 흐림) */
+.hs{position:relative;min-width:0}
+.bar .hs.tb{flex:1;min-width:0}
+.hs::before,.hs::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4}
+.hs::before{left:0;background:linear-gradient(90deg,#fff 15%,rgba(255,255,255,0))}
+.hs::after{right:0;background:linear-gradient(270deg,#fff 15%,rgba(255,255,255,0))}
+.hs.l::before,.hs.r::after{opacity:1}
+.hs.tw::before{left:97px}
+.hs.tw::before,.hs.tw::after{border-radius:8px}
+.hs-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:26px;padding:0;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18);display:none}
+.hs-btn.l{left:2px}.hs-btn.r{right:2px}
+.hs.l>.hs-btn.l,.hs.r>.hs-btn.r{display:block}
+.hs.tw>.hs-btn{top:60px;transform:none;width:34px;height:34px;line-height:30px;background:var(--accent);border-color:var(--accent);color:#fff}
+.hs.tw>.hs-btn.l{left:100px}
+.hs.tb>.hs-btn{width:28px;height:28px;line-height:24px}
 </style></head><body>
 <header class="top"><div class="wrap"><h1>인기 해외여행지 3박4일 제안서</h1><p>2인 · 3박4일 · 인기 도시 Top 10과 요즘 뜨는 곳 5곳 · 2026년 12월 기준</p></div></header>
 <div class="bar"><div class="wrap"><div class="tabs" id="tabs" role="tablist"></div><div class="seg" id="planseg"></div></div></div>
@@ -367,13 +494,13 @@ function planHTML(id){
 function tourTable(id){
  const d=D(id);
  const rows=d.items.filter(i=>i.t==='a'||i.t==='d'||i.t==='w'||i.t==='r');
- let h='<div class="tablewrap"><table><thead><tr><th>상품</th><th>구분</th><th class="num">금액</th><th>신청·정보 사이트</th><th>비고</th></tr></thead><tbody>';
+ let h='<div class="swipe">옆으로 밀어서 더 보기 →</div><div class="tablewrap"><table><thead><tr><th>상품</th><th>구분</th><th class="num">금액</th><th>신청·정보 사이트</th><th>비고</th></tr></thead><tbody>';
  rows.forEach(it=>{const pr=price(id,it);h+='<tr><td>'+esc(it.n)+'</td><td>'+CAT[it.t]+'</td><td class="num">'+d.curSym+lc(pr)+(it.u==='grp'?' ('+NP+'인)':' /인')+' <span class="v '+(it.v==='✓'?'ok':'es')+'">'+(it.v==='✓'?'✓':'~')+'</span><br><span class="note">≈'+won(pr*S.fx[d.cur])+'</span></td><td><a target="_blank" rel="noopener" href="'+it.url+'">'+esc(it.bk)+' ↗</a></td><td class="note">'+esc(it.note||'')+(it.w?' ⚠ '+esc(it.w):'')+'</td></tr>'});
  return h+'</tbody></table></div><div class="note" style="margin-top:6px">✓ 공식 사이트에서 확인한 금액 · ~ 추정(구글맵·마켓플레이스 검색 기준). 예약 전 반드시 공식 사이트에서 날짜별 금액을 확인하세요.</div>';
 }
 function stayTable(id){
  const d=D(id),nn=stayNights(id),hs=d.items.filter(i=>i.t==='h');
- let h='<div class="tablewrap"><table><thead><tr><th>호텔</th><th>등급·위치</th><th class="num">1박(1객실)</th><th class="num">'+nn+'박 합계</th><th>예약·정보</th><th>참고</th></tr></thead><tbody>';
+ let h='<div class="swipe">옆으로 밀어서 더 보기 →</div><div class="tablewrap"><table><thead><tr><th>호텔</th><th>등급·위치</th><th class="num">1박(1객실)</th><th class="num">'+nn+'박 합계</th><th>예약·정보</th><th>참고</th></tr></thead><tbody>';
  hs.forEach(it=>{const pr=price(id,it);h+='<tr><td><a href="#'+id+'-'+it.id+'" data-act="goto" data-c="'+id+'" data-i="'+it.id+'">'+esc(it.n)+'</a></td><td>'+esc(it.g||'')+'</td><td class="num">'+d.curSym+lc(pr)+' <span class="v es">~</span><br><span class="note">≈'+won(pr*S.fx[d.cur])+'</span></td><td class="num">'+won(pr*S.fx[d.cur]*nn)+'</td><td><a target="_blank" rel="noopener" href="'+it.url+'">'+esc(it.bk)+' ↗</a></td><td class="note">'+esc(it.note||'')+(it.w?' ⚠ '+esc(it.w):'')+'</td></tr>'});
  return h+'</tbody></table></div><div class="note" style="margin-top:6px">요금은 모두 추정(~)입니다. 2027년 1월 말~2월 초 날짜로 예약 사이트에서 객실·세금·리조트피 포함 총액을 확인하세요. 표의 합계는 숙박비만이며 항공·식비는 빠져 있습니다.</div>';
 }
@@ -441,11 +568,11 @@ function overviewHTML(mode){
  ];
  const pick='<div class="prow"><span class="pl">비교할 도시</span><span class="pick">'+(()=>{const G=[];CITIES.forEach(id=>{const c=INFO[id].country;let g=G.find(x=>x.c===c);if(!g){g={c:c,f:INFO[id].flag,ids:[]};G.push(g)}g.ids.push(id)});return G.map(g=>'<span class="pg"><span class="tgl">'+g.f+' '+g.c+'</span>'+g.ids.map(id=>'<button class="fbtn" data-act="cmp" data-c="'+id+'" aria-pressed="'+(S.cmp.indexOf(id)>=0)+'">'+(RISING.has(id)?'🔥 ':'')+D(id).name+'</button>').join('')+'</span>').join('')})()+'</span></div><div class="note">'+S.cmp.length+'곳 선택 · 2~4곳을 고르면 보기 좋아요'+(S.cmp.length?' · <button class="fbtn plain" data-act="cmpclear">모두 해제</button>':'')+'</div>';
  let h=(mode==='rank'?'<h2>순위별 보기</h2>':'<h2>한눈에 보기</h2>')+prefHTML().replace(/<\/div>$/,'')+(mode!=='rank'?pick+'</div>':'<div class="prow"><span class="pl">도시 정렬</span><span class="seg"><button data-act="sort" data-v="pop" aria-pressed="'+(S.sort==='pop')+'">인기순</button><button data-act="sort" data-v="rec" aria-pressed="'+(S.sort==='rec')+'">내 조합 추천순</button></span></div><div class="note">'+(S.sort==='rec'?'예산 여유가 크고 취향에 맞는 장소가 많은 도시가 위로 와요(순위 배지는 그대로)':'아고다 2026년 상반기 인기 순위')+'</div></div>')+'<p class="lead">'+esc(mode==='rank'?'카드의 \'비교에 담기\'를 누르면 한눈에 보기에서 나란히 비교할 수 있어요.':(CONFIG.overview.lead||''))+'</p>';
- const cardOv=id=>{const d=D(id);return '<div class="card"><div class="hero sm">'+phHTML(HERO[id],d.name+' 대표 사진')+'</div><div class="pad"><div><span class="rank">'+rk(d)+'</span><b>'+INFO[id].flag+' '+d.name+'</b> <span class="note">'+INFO[id].country+'</span></div><p style="margin:8px 0;font-size:14px">'+esc(d.tag.replace(/^(\d+순위|요즘 뜨는 곳) · /,''))+'</p><div class="note" style="margin-top:4px">'+NP+'인 예상 비용</div><div style="font-size:22px;font-weight:700" class="'+sty(id)+'">총 '+won(R[id].total)+'</div><div class="note">'+man(R[id].total)+'</div>'+why(id)+'<div style="margin-top:10px"><button class="btn pri" data-act="tab" data-v="'+id+'">상세 일정 보기</button> <button class="btn" data-act="cmp" data-c="'+id+'">'+(S.cmp.indexOf(id)>=0?(mode==='rank'?'✓ 비교 중':'비교에서 빼기'):'비교에 담기')+'</button></div></div></div>'};
+ const cardOv=id=>{const d=D(id);return '<div class="card ovc"><div class="hero sm">'+phHTML(HERO[id],d.name+' 대표 사진')+'</div><div class="pad"><div><span class="rank">'+rk(d)+'</span><b>'+INFO[id].flag+' '+d.name+'</b> <span class="note">'+INFO[id].country+'</span></div><p class="ovtag">'+esc(d.tag.replace(/^(\d+순위|요즘 뜨는 곳) · /,''))+'</p><div class="note" style="margin-top:4px">'+NP+'인 예상 비용</div><div class="ovprice '+sty(id)+'">총 '+won(R[id].total)+'</div><div class="note">'+man(R[id].total)+'</div>'+why(id)+'<div class="ovact"><button class="btn pri" data-act="tab" data-v="'+id+'">상세 일정 보기</button> <button class="btn" data-act="cmp" data-c="'+id+'">'+(S.cmp.indexOf(id)>=0?(mode==='rank'?'✓ 비교 중':'비교에서 빼기'):'비교에 담기')+'</button></div></div></div>'};
  if(mode!=='rank')h+=adSlot('ov-top');
  if(mode!=='rank'){const L=S.cmp.filter(id=>CITIES.indexOf(id)>=0);h+=L.length?'<div class="sec"><div class="grid3 n4">'+L.map(cardOv).join('')+'</div></div>@@CMP@@':'<div class="sec card pad"><p>위에서 비교할 도시를 골라 주세요. 순위별 보기 탭의 카드에서도 담을 수 있어요.</p></div>'}
  if(mode==='rank')h+='<div class="sec"><div class="grid3 n4">'+ORD(TOP).map(cardOv).join('')+'</div></div>'+adSlot('rank-mid');
- const tbl=L=>'<div class="tablewrap"><table><thead><tr><th></th>'+L.map(id=>'<th>'+INFO[id].flag+' '+D(id).name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th>'+L.map(id=>'<td>'+r[1](id)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const tbl=L=>'<div class="swipe">옆으로 밀어서 더 보기 →</div><div class="tablewrap"><table><thead><tr><th></th>'+L.map(id=>'<th>'+INFO[id].flag+' '+D(id).name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th>'+L.map(id=>'<td>'+r[1](id)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(mode!=='rank'){const L=S.cmp.filter(id=>CITIES.indexOf(id)>=0);h=h.replace('@@CMP@@','<div class="sec"><h2>고른 도시 비교표</h2>'+tbl(L)+'</div>')}
  if(mode==='rank'){h+='<div class="sec"><h2>도시별 비교표</h2>'+tbl(ORD(TOP))+'</div>';
  if(RL.length)h+='<div class="sec rising"><h2>'+esc(CONFIG.rising.label||'요즘 뜨는 곳')+'</h2><p class="note">'+esc(CONFIG.rising.note||'')+'</p><div class="grid3 n4">'+ORD(RL).map(cardOv).join('')+'</div><h3 style="margin:18px 0 8px">요즘 뜨는 곳 비교표</h3>'+tbl(ORD(RL))+'</div>';
@@ -462,6 +589,7 @@ function renderTabs(){
  const names={ov:'한눈에 보기',rank:'순위별 보기'};CITIES.forEach(id=>{names[id]=(RISING.has(id)?'🔥 ':'')+(D(id).tabName||D(id).name)});
  const tb=k=>'<button class="tab" role="tab" data-act="tab" data-v="'+k+'" aria-selected="'+(S.tab===k)+'">'+names[k]+'</button>';const G=[];CITIES.forEach(id=>{const c=INFO[id].country;let g=G.find(x=>x.c===c);if(!g){g={c:c,f:INFO[id].flag,ids:[]};G.push(g)}g.ids.push(id)});$('#tabs').innerHTML=tb('ov')+tb('rank')+G.map(g=>'<span class="tgrp"><span class="tgl">'+g.f+' '+g.c+'</span>'+g.ids.map(tb).join('')+'</span>').join('');
  $('#planseg').innerHTML=planBtns();
+ const tbs=$('#tabs'),cur=tbs.querySelector('[aria-selected=true]');if(cur&&tbs.scrollWidth>tbs.clientWidth){const l=cur.getBoundingClientRect().left-tbs.getBoundingClientRect().left+tbs.scrollLeft;tbs.scrollLeft=Math.max(0,l-(tbs.clientWidth-cur.offsetWidth)/2)}
 }
 function renderPage(){
  renderTabs();
@@ -521,7 +649,7 @@ renderPage();
 
 /* 가독성: 문장·쉼표 뒤 줄바꿈, 한눈에 보기 표는 이모지마다 줄바꿈 */
 (function(){
-const SKIP=/^(SCRIPT|STYLE|OPTION|SELECT|TEXTAREA|INPUT|BUTTON|LABEL|svg|text|tspan)$/i;
+const SKIP=/^(SCRIPT|STYLE|OPTION|SELECT|TEXTAREA|INPUT|BUTTON|LABEL|H1|H2|H3|svg|text|tspan)$/i;
 const SKIPCLS=['credits','num','total','seg','chip','chips','rank','v','rl','meta','pr','meterlab','legend','mapbox','nrow','fbtn','btn','legal'];
 const EMO=/\p{Extended_Pictographic}/u;
 function skipEl(el){for(let e=el;e&&e!==document.body;e=e.parentNode){if(e.nodeType!==1)continue;if(SKIP.test(e.tagName))return true;if(e.id==='tabs'||e.id==='planseg')return true;if(e.classList&&SKIPCLS.some(c=>e.classList.contains(c)))return true}return false}
@@ -533,7 +661,7 @@ function splitText(node){
   if(ch==='⚠'&&buf.trim()!==''&&depth===0){out.push(buf.replace(/\s+$/,''),null);buf=ch;continue}
   buf+=ch;
   if((ch==='.'||ch===',')&&s[i+1]===' '&&depth===0&&i+2<s.length){
-   const prev=s[i-1]||'';if(ch==='.'&&/[0-9]/.test(prev)&&/[0-9]/.test(s[i+2]))continue;
+   const prev=s[i-1]||'';if(ch==='.'&&/[0-9]/.test(prev)&&/[0-9]/.test(s[i+2]))continue;if(ch==='.'&&/^\s*\d{1,2}\.$/.test(buf))continue;
    out.push(buf,null);buf='';i++;}
  }
  out.push(buf);
@@ -570,5 +698,22 @@ function fmt(root){
 if(typeof MutationObserver==="undefined"||!document.createTreeWalker)return;
 const ob=new MutationObserver(ms=>{ob.disconnect();ms.forEach(m=>m.addedNodes.forEach(fmt));ob.observe(document.body,{childList:true,subtree:true})});
 fmt(document.body);ob.observe(document.body,{childList:true,subtree:true});
+})();
+
+/* 가로 스크롤 영역 표시: 끝이 흐려지고 ‹ › 버튼이 나타남 */
+(function(){
+const SEL='.tabs,.filters,.tablewrap';
+function upd(el){const w=el.parentNode;if(!w||!w.classList||!w.classList.contains('hs'))return;
+ const max=el.scrollWidth-el.clientWidth;w.classList.toggle('l',max>4&&el.scrollLeft>4);w.classList.toggle('r',max>4&&el.scrollLeft<max-4)}
+function init(){document.querySelectorAll(SEL).forEach(el=>{let w=el.parentNode;
+ if(!w.classList.contains('hs')){w=document.createElement('div');w.className='hs'+(el.classList.contains('tablewrap')?' tw':'')+(el.classList.contains('tabs')?' tb':'');el.parentNode.insertBefore(w,el);w.appendChild(el);
+  ['l','r'].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='hs-btn '+d;b.setAttribute('aria-label',d==='l'?'왼쪽으로 넘기기':'오른쪽으로 넘기기');b.textContent=d==='l'?'‹':'›';
+   b.addEventListener('click',e=>{e.stopPropagation();el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*.7),behavior:'smooth'})});w.appendChild(b)})}
+ upd(el)})}
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;init()})};
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&t.matches(SEL))upd(t)},true);
+window.addEventListener('resize',sched);
+init();
 })();
 </script></body></html>
