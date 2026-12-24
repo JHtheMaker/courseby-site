@@ -734,4 +734,16 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&t.
 window.addEventListener('resize',sched);
 init();
 })();
+
+/* '→'가 줄 끝에 홀로 남지 않게 뒤 단어와 붙여 함께 다음 줄로 내립니다(보이지 않는 붙임 문자 사용). app.js·wizard.js 공용 */
+(function(){
+const NB='\u00A0',WJ='\u2060',W=/\u2060/g;
+function glue(s){return s.replace(W,'').replace(/→([ \u00A0]*)([^\s(（·,/→]*)/g,(m,sp,w)=>w?'→'+(sp?NB:WJ)+(w.length>14?w:Array.from(w).join(WJ)):m)}
+function fix(n){
+ if(n.nodeType===3){if(n.nodeValue.indexOf('→')<0||/^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName))return;const v=glue(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType===1&&n.textContent.indexOf('→')>=0)[...n.childNodes].forEach(fix);
+}
+fix(document.body);
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true});
+})();
 </script></body></html>
