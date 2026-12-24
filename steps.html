@@ -303,6 +303,19 @@ table.ptbl{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 .resume{width:100%;text-align:left;background:var(--accent-soft);border-color:var(--accent);margin-top:0}.resume+.resume{margin-top:8px}
 .undo{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:10px;background:rgba(29,37,41,.95);color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;max-width:520px;margin:0 auto}
 .undo span{flex:1}.undo button{border:0;background:none;color:#9fe0f5;font-weight:700;padding:6px 4px;white-space:nowrap}
+/* 작은 휴대폰: 배지 줄바꿈 방지, 누르는 곳 키우기, 지도 글씨 키우기 */
+em.auto{display:inline-block;white-space:nowrap}
+@media (max-width:700px){
+ .crow .go,a.lk{min-height:34px;padding-top:6px;padding-bottom:6px}
+ .edit{padding:8px 6px;margin:-8px 0 -8px 2px}
+ .mapbox svg text[font-size="2.3"],.mapbox svg text[font-size="2.2"]{font-size:3px}
+ .mapbox svg text[font-size="2.4"]{font-size:2.8px}
+}
+@media (max-width:374px){
+ .opt{gap:8px}.opt .th{width:60px}.opt .p{min-width:52px}
+ .scard{gap:8px}.scard .ic{width:34px;font-size:24px}
+ .bar .nx{padding:13px 14px}
+}
 </style></head><body>
 <div id="app"></div>
 <script>const CONFIG={"title": "인기 해외여행지 3박4일 제안서", "subtitle": "2인 · 3박4일 · 인기 도시 Top 10과 요즘 뜨는 곳 5곳 · 2026년 12월 기준", "travelers": 2, "budget": [0, 3990000], "plans": [{"k": "34", "label": "3박4일"}], "defaultPlan": "34", "cities": ["tyo", "fuk", "osa", "dad", "nha", "spk", "bkk", "dps", "pqc", "tpe", "hkd", "uih", "ynt", "xmn", "atm"], "autoFx": {"cur": "JPY", "meta": "jpy-fx", "value": "", "source": "한국수출입은행 매매기준율"}, "fxSteps": {"JPY": 0.1, "VND": 0.001, "THB": 1, "IDR": 0.001, "TWD": 0.5}, "categories": {"h": {"name": "숙소"}, "s": {"name": "관광", "cost": "관광·입장"}, "a": {"name": "액티비티", "cost": "액티비티"}, "w": {"name": "물놀이", "cost": "물놀이"}, "d": {"name": "근교투어", "cost": "근교·당일투어"}, "f": {"name": "맛집", "cost": "맛집(선택분)"}, "b": {"name": "바·야경", "cost": "바·야경"}, "p": {"name": "쇼핑", "cost": "쇼핑 예산"}, "r": {"name": "스파·마사지", "cost": "스파·마사지"}}, "avoid": {"label": "⚠ 안전·주의 사항", "chip": "⚠ 시기·지역별 안전 주의 확인"}, "overview": {"lead": "각 도시 탭에서 일정을 바꾸면 합계가 바로 바뀌어요.", "weatherLabel": "날씨·계절", "tasteRows": [{"label": "📅 추천 시기 / 피할 시기", "field": "season"}, {"label": "🏖️ 물놀이", "field": "swim"}, {"label": "🍸 바·야경", "field": "whisky"}, {"label": "💆 스파·마사지(2인)", "field": "spa"}], "fitLabel": "이런 여행에 잘 맞아요", "beachTierNote": "", "notes": ["금액은 조사 시점 기준 추정이며 성수기·연휴에는 크게 오를 수 있습니다.", "<span class=\"v ok\">✓확인<\/span>은 공식 사이트에서 확인한 금액, <span class=\"v es\">~추정<\/span>은 시장 범위 기반 추정입니다. 예약 전 날짜별 금액을 꼭 재확인하세요.", "합계에는 항공 2인, 숙박 3박, 현지 교통, 기본 식비, 선택 항목, 입국 준비비, 보험·eSIM, 예비비 10%가 포함됩니다.", "환율은 조사 시점 기준 참고값이며, 위 칸에서 직접 고쳐 쓸 수 있습니다."], "prepCards": [{"t": "출발 전 여행경보 확인", "b": "외교부 해외안전여행(0404.go.kr)에서 목적지 여행경보와 안전공지를 확인하세요. 해외에서 긴급 상황이 생기면 영사콜센터(+82-2-3210-0404)로 연락할 수 있습니다."}, {"t": "시기별 자연재해", "b": "베트남 중부(다낭·나트랑)는 10~12월 우기에 홍수가 잦고, 푸꾸옥은 5~10월이 우기입니다. 발리는 1~2월 폭우, 일본은 8~9월 태풍과 연중 지진에 대비하세요."}, {"t": "현지에서 편하게 다니는 팁", "b": "동남아에서는 오토바이보다 택시·차량 호출 앱이 편하고, 붐비는 곳에서는 가방을 앞으로 메면 좋아요. 계산할 때는 영수증을 확인하고, 현지에서 받는 일자리·고수익 제안에는 응하지 않는 것이 안전합니다."}, {"t": "비용 변화", "b": "일본 출국세(국제관광여객세)가 2026년 7월 1일부터 1인 3,000엔으로 올랐고 항공권에 포함됩니다. 중동 분쟁 이후 두바이·도하 경유편은 차질이 있었지만, 이 10곳은 모두 직항이 있습니다."}]}, "cityGuide": "카드의 \"일정에 담기\"를 누르면 비용표와 지도가 즉시 갱신됩니다. 숙소 카드를 고르면 숙박비와 지도의 H 핀이 그 호텔 기준으로 바뀝니다. 쇼핑은 예산 숫자를 직접 고칠 수 있어요.", "footer": ["사진: Wikimedia Commons. 작가·라이선스는 '사진 출처'와 각 사진 페이지에서 확인할 수 있습니다. 맛집·쇼핑 카드의 사진은 종류를 보여주는 대표 이미지이며 실제 매장과 다를 수 있습니다.", "이 페이지는 AI가 공개 자료를 조사해 만든 참고용 정보입니다. 예약·결제는 받지 않으며, 금액·운항·안전 정보는 예약 전 공식 사이트와 외교부 해외안전여행에서 반드시 재확인하세요."], "rising": {"label": "🔥 요즘 뜨는 곳", "note": "검색·예약 증가율 기준. 원래 검색량이 적던 곳이라 증가율이 크게 보일 수 있습니다.", "cities": ["hkd", "uih", "ynt", "xmn", "atm"]}, "styles": [{"k": "save", "label": "🎒 가성비", "desc": "저비용 항공 · 비즈니스호텔 · 무료 명소와 길거리 음식", "budget": [0, 2000000]}, {"k": "mid", "label": "⚖️ 가심비", "desc": "연평균 항공료 · 4성 호텔 · 대표 명소", "budget": [0, 3990000]}, {"k": "lux", "label": "✨ 여유", "desc": "대형 항공사 · 5성 호텔 · 특별한 식사", "budget": [0, 6000000]}], "defaultStyle": "mid", "moods": [{"k": "all", "label": "상관없음"}, {"k": "fun", "label": "🎢 신나는 곳", "tag": "🎢 신나는 곳"}, {"k": "calm", "label": "🌿 한적한 곳", "tag": "🌿 한적한 곳"}], "defaultMood": "all", "ads": {"enabled": false, "placeholder": true, "label": "광고", "slots": ["ov-mid", "rank-mid", "city-mid"]}, "steps": {"page": "steps.html", "label": "🗓️ 내 일정 짜기", "mobileMax": 0, "overview": "./?view=all"}, "regions": [{"k": "all", "label": "전체"}, {"k": "jp", "label": "🇯🇵 일본", "countries": ["일본"]}, {"k": "sea", "label": "🌴 동남아", "countries": ["베트남", "태국", "인도네시아"]}, {"k": "cn", "label": "🏮 대만·중국", "countries": ["대만", "중국"]}], "share": {"title": "courseby.me | 고르기만 하면 일정·예산·지도 끝", "desc": "내가 짜는 3박4일. 도시·스타일·하루 일정을 고르면 총예산과 지도가 바로 나와요.", "image": "https://courseby.me/og.png", "url": "https://courseby.me/"}};
@@ -737,7 +750,7 @@ if(back0&&back0.st&&back0.st!=='main'){useCity(back0.cid,back0.st);go(back0.st,0
 else{
 history.replaceState({st:'main'},'','#main');
 go('main',0,false);
-(function(){const q=new URLSearchParams(location.search),c=q.get('city');if(c&&DATA[c]){S.cid=c;go('style',1,true)}else if(q.get('start'))go('city',1,true)})();
+(function(){const q=new URLSearchParams(location.search),c=q.get('city');if(c&&DATA[c]){if(S.cid!==c){S.cid=c;S.style=null}go('style',1,true)}else if(q.get('start'))go('city',1,true)})();
 }
 })();
 </script></body></html>
