@@ -25,8 +25,9 @@ a{color:var(--accent)}
 h1,h2,h3{margin:0;line-height:1.3}
 #app{position:relative;max-width:640px;margin:0 auto;height:100%;height:100dvh;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
 .top{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff;z-index:3;min-height:52px}
-.top .back{border:0;background:none;font-size:22px;line-height:1;padding:4px 8px 4px 0;color:var(--ink)}
-.top .back[hidden]{display:block;visibility:hidden}
+.top .back{flex:none;border:0;background:none;font-size:24px;line-height:1;min-width:36px;min-height:36px;margin-left:-10px;padding:0 0 3px;color:var(--ink)}
+.top .back:hover,.bar .pv:hover{border-color:var(--accent);color:var(--accent)}
+.top .back[hidden]{display:none}
 .top .ttl{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .ttl small{font-weight:400;color:var(--mute);margin-left:6px}
 .dots{display:flex;gap:4px}
@@ -331,6 +332,10 @@ em.auto{display:inline-block;white-space:nowrap}
 .shhero small{display:block;font-size:13px}.shhero b{display:block;font-size:21px;line-height:1.3}
 .shhotel{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
 .glink.mine{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1;padding:8px 14px}
+.bar .pv{flex:none;border:1.5px solid #b9c3c8;border-radius:12px;background:#fff;font-weight:700;padding:12px 14px;font-size:15px;white-space:nowrap}
+.bar .nx{white-space:nowrap}.bar .tot .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.bar{gap:7px}.bar .tot{position:relative}.bar .tot .v{font-size:19px}.bar .delta{position:absolute;right:0;top:-1px}.bar .nx{padding:13px 15px}}
+@media (max-width:374px){.bar .tot .v{font-size:17px}.bar .pv{padding:12px 10px;font-size:14px}.bar .nx{padding:13px 11px;font-size:14px}.dots{gap:3px}.dots i{width:5px;height:5px}.dots i.on{width:12px}}
 </style></head><body>
 <div id="app"></div>
 <script>const CONFIG={"title": "인기 해외여행지 3박4일 제안서", "subtitle": "2인 · 3박4일 · 인기 도시 Top 10과 요즘 뜨는 곳 5곳 · 2026년 12월 기준", "travelers": 2, "budget": [0, 3990000], "plans": [{"k": "34", "label": "3박4일"}], "defaultPlan": "34", "cities": ["tyo", "fuk", "osa", "dad", "nha", "spk", "bkk", "dps", "pqc", "tpe", "hkd", "uih", "ynt", "xmn", "atm"], "autoFx": {"cur": "JPY", "meta": "jpy-fx", "value": "", "source": "한국수출입은행 매매기준율"}, "fxSteps": {"JPY": 0.1, "VND": 0.001, "THB": 1, "IDR": 0.001, "TWD": 0.5}, "categories": {"h": {"name": "숙소"}, "s": {"name": "관광", "cost": "관광·입장"}, "a": {"name": "액티비티", "cost": "액티비티"}, "w": {"name": "물놀이", "cost": "물놀이"}, "d": {"name": "근교투어", "cost": "근교·당일투어"}, "f": {"name": "맛집", "cost": "맛집(선택분)"}, "b": {"name": "바·야경", "cost": "바·야경"}, "p": {"name": "쇼핑", "cost": "쇼핑 예산"}, "r": {"name": "스파·마사지", "cost": "스파·마사지"}}, "avoid": {"label": "⚠ 안전·주의 사항", "chip": "⚠ 시기·지역별 안전 주의 확인"}, "overview": {"lead": "각 도시 탭에서 일정을 바꾸면 합계가 바로 바뀌어요.", "weatherLabel": "날씨·계절", "tasteRows": [{"label": "📅 추천 시기 / 피할 시기", "field": "season"}, {"label": "🏖️ 물놀이", "field": "swim"}, {"label": "🍸 바·야경", "field": "whisky"}, {"label": "💆 스파·마사지(2인)", "field": "spa"}], "fitLabel": "이런 여행에 잘 맞아요", "beachTierNote": "", "notes": ["금액은 조사 시점 기준 추정이며 성수기·연휴에는 크게 오를 수 있습니다.", "<span class=\"v ok\">✓확인<\/span>은 공식 사이트에서 확인한 금액, <span class=\"v es\">~추정<\/span>은 시장 범위 기반 추정입니다. 예약 전 날짜별 금액을 꼭 재확인하세요.", "합계에는 항공 2인, 숙박 3박, 현지 교통, 기본 식비, 선택 항목, 입국 준비비, 보험·eSIM, 예비비 10%가 포함됩니다.", "환율은 조사 시점 기준 참고값이며, 위 칸에서 직접 고쳐 쓸 수 있습니다."], "prepCards": [{"t": "출발 전 여행경보 확인", "b": "외교부 해외안전여행(0404.go.kr)에서 목적지 여행경보와 안전공지를 확인하세요. 해외에서 긴급 상황이 생기면 영사콜센터(+82-2-3210-0404)로 연락할 수 있습니다."}, {"t": "시기별 자연재해", "b": "베트남 중부(다낭·나트랑)는 10~12월 우기에 홍수가 잦고, 푸꾸옥은 5~10월이 우기입니다. 발리는 1~2월 폭우, 일본은 8~9월 태풍과 연중 지진에 대비하세요."}, {"t": "현지에서 편하게 다니는 팁", "b": "동남아에서는 오토바이보다 택시·차량 호출 앱이 편하고, 붐비는 곳에서는 가방을 앞으로 메면 좋아요. 계산할 때는 영수증을 확인하고, 현지에서 받는 일자리·고수익 제안에는 응하지 않는 것이 안전합니다."}, {"t": "비용 변화", "b": "일본 출국세(국제관광여객세)가 2026년 7월 1일부터 1인 3,000엔으로 올랐고 항공권에 포함됩니다. 중동 분쟁 이후 두바이·도하 경유편은 차질이 있었지만, 이 10곳은 모두 직항이 있습니다."}]}, "cityGuide": "카드의 \"일정에 담기\"를 누르면 비용표와 지도가 즉시 갱신됩니다. 숙소 카드를 고르면 숙박비와 지도의 H 핀이 그 호텔 기준으로 바뀝니다. 쇼핑은 예산 숫자를 직접 고칠 수 있어요.", "footer": ["사진: Wikimedia Commons. 작가·라이선스는 '사진 출처'와 각 사진 페이지에서 확인할 수 있습니다. 맛집·쇼핑 카드의 사진은 종류를 보여주는 대표 이미지이며 실제 매장과 다를 수 있습니다.", "이 페이지는 AI가 공개 자료를 조사해 만든 참고용 정보입니다. 예약·결제는 받지 않으며, 금액·운항·안전 정보는 예약 전 공식 사이트와 외교부 해외안전여행에서 반드시 재확인하세요."], "rising": {"label": "🔥 요즘 뜨는 곳", "note": "검색·예약 증가율 기준. 원래 검색량이 적던 곳이라 증가율이 크게 보일 수 있습니다.", "cities": ["hkd", "uih", "ynt", "xmn", "atm"]}, "styles": [{"k": "save", "label": "🎒 가성비", "desc": "저비용 항공 · 비즈니스호텔 · 무료 명소와 길거리 음식", "budget": [0, 2000000]}, {"k": "mid", "label": "⚖️ 가심비", "desc": "연평균 항공료 · 4성 호텔 · 대표 명소", "budget": [0, 3990000]}, {"k": "lux", "label": "✨ 여유", "desc": "대형 항공사 · 5성 호텔 · 특별한 식사", "budget": [0, 6000000]}], "defaultStyle": "mid", "moods": [{"k": "all", "label": "상관없음"}, {"k": "fun", "label": "🎢 신나는 곳", "tag": "🎢 신나는 곳"}, {"k": "calm", "label": "🌿 한적한 곳", "tag": "🌿 한적한 곳"}], "defaultMood": "all", "ads": {"enabled": false, "placeholder": true, "label": "광고", "slots": ["ov-mid", "rank-mid", "city-mid"]}, "steps": {"page": "steps.html", "label": "🗓️ 내 일정 짜기", "mobileMax": 0, "overview": "./?view=all"}, "regions": [{"k": "all", "label": "전체"}, {"k": "jp", "label": "🇯🇵 일본", "countries": ["일본"]}, {"k": "sea", "label": "🌴 동남아", "countries": ["베트남", "태국", "인도네시아"]}, {"k": "cn", "label": "🏮 대만·중국", "countries": ["대만", "중국"]}], "share": {"title": "courseby.me | 고르기만 하면 일정·예산·지도 끝", "desc": "내가 짜는 3박4일. 도시·스타일·하루 일정을 고르면 총예산과 지도가 바로 나와요.", "image": "https://courseby.me/og.png", "url": "https://courseby.me/"}};
@@ -460,7 +465,7 @@ const RANGE={};CITIES.forEach(id=>{RANGE[id]=STY.map(s=>quick(id,s.k,'all'))});
 function steps(){const a=['main','city','style'];if(S.cid)days(S.cid).forEach((d,i)=>a.push('d'+i));else for(let i=0;i<4;i++)a.push('d'+i);return a.concat(['sum','end','cmp','tbl'])}
 let cur='main',lastTotal=null,hinted=false;
 const app=document.getElementById('app');
-app.innerHTML='<div class="top"><button class="back" data-act="back" aria-label="이전">‹</button><div class="ttl" id="ttl"></div><div class="dots" id="dots"></div></div><div class="stage" id="stage"></div><div class="bar hide" id="bar"></div>';
+app.innerHTML='<div class="top"><button class="back" data-act="back"></button><div class="ttl" id="ttl"></div><div class="dots" id="dots"></div></div><div class="stage" id="stage"></div><div class="bar hide" id="bar"></div>';
 const stage=document.getElementById('stage'),bar=document.getElementById('bar');
 
 function canNext(st){if(st==='city')return !!S.cid;if(st==='style')return !!S.style;return true}
@@ -584,16 +589,18 @@ function go(st,dir,push){
  if(old&&dir){el.classList.add(dir>0?'enter-f':'enter-b');old.classList.add(dir>0?'leave-f':'leave-b');setTimeout(()=>old.remove(),440)}else if(old)old.remove();
  stage.appendChild(el);
  app.classList.remove('scrolled');if(st==='main')el.addEventListener('scroll',()=>app.classList.toggle('scrolled',el.scrollTop>200),{passive:true});
- cur=st;
- if(push)history.pushState({st:st,cid:S.cid},'','#'+st);
+ const from=cur;cur=st;
+ if(push)history.pushState({st:st,cid:S.cid,from:from},'','#'+st);
  chrome();
  if(st==='main')slideshow();
  if(st==='style'&&MY&&!S.style){autoStyle();const el=stage.querySelector('.scr:last-child');if(el)el.innerHTML=screenHTML('style');renderBar()}
  if(st[0]==='d'&&!hinted&&'ontouchstart' in window){hinted=true;const h=document.createElement('div');h.className='swipehint';h.textContent='옆으로 밀어서 다음·이전 화면으로 넘길 수 있어요';stage.appendChild(h);setTimeout(()=>h.remove(),3300)}
 }
+/* '이전'은 바로 전에 보던 화면으로 갑니다. 총예산에서 '바꾸기'로 왔을 때는 갈 곳을 버튼에 적습니다. */
+function backLbl(){const f=history.state&&history.state.from;return cur[0]==='d'&&f==='sum'?'총예산':'이전'}
 function chrome(){
  const a=steps(),flow=a.slice(1,a.indexOf('sum')+1),i=flow.indexOf(cur);
- document.querySelector('.top .back').hidden=(cur==='main'||cur==='shr');app.classList.toggle('on-main',cur==='main');
+ const bk=document.querySelector('.top .back');bk.textContent='‹';bk.setAttribute('aria-label',backLbl()==='이전'?'이전 화면으로':'총예산 화면으로');bk.hidden=(cur==='main'||cur==='shr');app.classList.toggle('on-main',cur==='main');
  document.getElementById('dots').innerHTML=cur==='main'?'<a class="glink" href="'+esc(OVERVIEW_URL)+'">📊 한눈에 보기</a>':cur==='shr'?'<button class="glink mine" data-act="home">나도 여행 짜기</button>':(i>=0||cur==='end'||cur==='cmp'||cur==='tbl')?flow.map((s,k)=>'<i class="'+(k===i?'on':(k<i||i<0?'done':''))+'"></i>').join(''):'';
  let t='';
  persist();
@@ -610,7 +617,7 @@ function renderBar(){
  if(cur==='end'||cur==='cmp'||cur==='tbl'){bar.className='bar hide';bar.innerHTML='';lastTotal=null;return}
  bar.className='bar';
  if(cur==='shr'){bar.innerHTML='<div class="tot"><div class="lb">총예산 (2인 · 예비비 10% 포함)</div><div class="v">'+won(withPlan(SH,()=>total(SH.id)))+'</div></div><button class="nx" data-act="adopt">변경하기 ›</button>';lastTotal=null;return}
- const nx=nextOf(cur),lab=cur==='sum'?'마무리 ›':(cur==='d'+(S.cid?days(S.cid).length-1:3)?'예산·지도 보기 ›':'다음 ›');
+ const nx=nextOf(cur),lab=cur==='sum'?'마무리 ›':(cur==='d'+(S.cid?days(S.cid).length-1:3)?'예산 보기 ›':'다음 ›');
  let left='';
  if(cur==='city'){left=S.cid?'<div class="lb">선택한 도시</div><div class="v">'+esc(D(S.cid).info.flag||'')+' '+esc(D(S.cid).name)+'</div><div class="vs">스타일에 따라 약 '+manN(Math.min.apply(null,RANGE[S.cid]))+'~'+man(Math.max.apply(null,RANGE[S.cid]))+'</div>':'<div class="lb">도시를 하나 골라 주세요</div><div class="v" style="color:#9aa5ab">–</div>'}
  else if(!S.style){left='<div class="lb">예산을 넣거나 스타일을 골라 주세요</div><div class="v" style="color:#9aa5ab">–</div>'}
@@ -619,7 +626,7 @@ function renderBar(){
   left='<div class="lb">총예산 (2인 · 예비비 10% 포함)</div><div class="v"><span id="tv">'+won(t)+'</span>'+dl+'</div><div class="meter"><i class="'+(diff>0?'over':'')+'" style="width:'+pct.toFixed(1)+'%"></i></div><div class="vs">'+esc(budLbl())+' '+man(b)+' · '+(diff>0?'<b style="color:var(--bad)">'+man(diff)+' 넘음</b>':'<b style="color:var(--ok)">'+man(-diff)+' 여유</b>')+'</div>';
   if(lastTotal!=null&&lastTotal!==t){requestAnimationFrame(()=>{const v=document.getElementById('tv');if(v){v.classList.remove('bump');void v.offsetWidth;v.classList.add('bump')}})}
   lastTotal=t}
- bar.innerHTML='<div class="tot">'+left+'</div>'+(nx?'<button class="nx" data-act="next"'+(canNext(cur)?'':' disabled')+'>'+lab+'</button>':'');
+ bar.innerHTML='<div class="tot">'+left+'</div><button class="pv" data-act="back">'+backLbl()+'</button>'+(nx?'<button class="nx" data-act="next"'+(canNext(cur)?'':' disabled')+'>'+lab+'</button>':'');
 }
 
 /* ---- 화면들 ---- */
@@ -774,7 +781,7 @@ function cmpHTML(){
 function rerender(keepScroll){const el=stage.querySelector('.scr:not(.leave-f):not(.leave-b)');if(!el)return;const y=el.scrollTop;el.innerHTML=screenHTML(cur);if(keepScroll)el.scrollTop=y;chrome()}
 function withUndo(f){const k=keepPicks(),b=S.cid&&S.city[S.cid];f();rerender(true);if(S.city[S.cid]!==b)offerUndo(k)}
 function next(){const n=nextOf(cur);if(n&&canNext(cur))go(n,1,true)}
-function back(){if(cur==='main'||cur==='shr')return;if(history.state&&history.length>1)history.back();else{const a=steps(),i=a.indexOf(cur);go(cur==='cmp'?'end':a[Math.max(0,i-1)],-1,false);history.replaceState({st:cur},'','#'+cur)}}
+function back(){if(cur==='main'||cur==='shr')return;if(history.state&&history.state.from)history.back();else{const a=steps(),i=a.indexOf(cur);go(cur==='cmp'?'end':a[Math.max(0,i-1)],-1,false);history.replaceState({st:cur,cid:S.cid},'','#'+cur)}}
 app.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,v=t.dataset.v;
  if(a==='start')go('city',1,true);
@@ -782,7 +789,7 @@ app.addEventListener('click',e=>{
  else if(a==='tbl')go('tbl',1,true);
  else if(a==='load'){const x=SAVED[+v];if(x){S.cid=x.id;S.style=x.style;S.mood=x.mood;S.city[x.id]=cloneCity(x.st);lastTotal=null;go('sum',-1,true)}}
  else if(a==='resume'){if(LAST&&unpack(LAST)){S.cid=LAST.id;AUTO=false;lastTotal=null;go(LAST.at||'d0',1,true)}}
- else if(a==='undo'){const u=UNDO;hideToast();if(u){S.cid=u.id;history.replaceState({st:cur,cid:u.id},'','#'+cur);S.city[u.id]=u.c;S.style=u.c.style;S.mood=u.c.mood;AUTO=false;lastTotal=null;rerender(true)}}
+ else if(a==='undo'){const u=UNDO;hideToast();if(u){S.cid=u.id;history.replaceState({st:cur,cid:u.id,from:history.state&&history.state.from},'','#'+cur);S.city[u.id]=u.c;S.style=u.c.style;S.mood=u.c.mood;AUTO=false;lastTotal=null;rerender(true)}}
  else if(a==='send')sendLink();
  else if(a==='copy')copyLink();
  else if(a==='adopt'){if(SH)adoptShared()}
@@ -819,7 +826,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
 restore();
 const back0=history.state,shared=/^#p=/.test(location.hash);
 if(shared&&(SH=parseShare(location.hash))){history.replaceState({st:'shr'},'',location.hash);go('shr',0,false)}
-else if(!shared&&back0&&back0.st&&back0.st!=='main'){useCity(back0.cid,back0.st);go(back0.st,0,false);history.replaceState({st:cur,cid:S.cid},'','#'+cur)}
+else if(!shared&&back0&&back0.st&&back0.st!=='main'){useCity(back0.cid,back0.st);go(back0.st,0,false);history.replaceState({st:cur,cid:S.cid,from:back0.from},'','#'+cur)}
 else{
 history.replaceState({st:'main'},'','#main');
 go('main',0,false);
